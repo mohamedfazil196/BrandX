@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BrandX – Smart Brand Identity Suite</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600;1,700&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=10">
+</head>
+<body>
+
+<!-- ── AMBIENT BACKGROUND GLOWS ───────────────── -->
+<div class="ambient">
+  <div class="glow g1"></div>
+  <div class="glow g2"></div>
+  <div class="glow g3"></div>
+</div>
+
+<!-- ════════════════════════════════════════════
+     SCREEN 1 — LANDING
+═════════════════════════════════════════════ -->
+<section id="s1" class="screen active">
+  <!-- Gently floating brand cards -->
+  <div class="floaters">
+    <div class="float-card fc1">
+      <div class="swatch-row">
+        <span class="sw" style="background:#a855f7"></span>
+        <span class="sw" style="background:#22d3ee"></span>
+        <span class="sw" style="background:#f0f0f0"></span>
+        <span class="sw" style="background:#111"></span>
+      </div>
+      <p class="fc-label">Colour Palette</p>
+    </div>
+    <div class="float-card fc2">
+      <p class="fc-aa">Aa</p>
+      <p class="fc-aa2">Aa</p>
+      <p class="fc-label">Typography</p>
+    </div>
+    <div class="float-card fc3">
+      <p class="fc-slogan">&ldquo;Sip. Stay. Repeat.&rdquo;</p>
+      <p class="fc-label">Slogan</p>
+    </div>
+    <div class="float-card fc4">
+      <div class="tag-row">
+        <span class="tag">Bold</span>
+        <span class="tag">Trust</span>
+        <span class="tag">Vision</span>
+      </div>
+      <p class="fc-label">Brand Values</p>
+    </div>
+    <div class="float-card fc5">
+      <div class="logo-placeholder">✦</div>
+      <p class="fc-label">Logo</p>
+    </div>
+  </div>
+
+  <div class="s1-center">
+    
+    <h1 class="hero-title"><em>BrandX</em></h1>
+    <p class="hero-sub">Easily generate a complete on-brand identity for your business</p>
+    <button class="pill-btn" onclick="goto(2)">Let's get started &rarr;</button>
+  </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     SCREEN 2 — HOW IT WORKS
+═════════════════════════════════════════════ -->
+<section id="s2" class="screen">
+  <div class="screen-inner center-col">
+    <p class="eyebrow">The Process</p>
+    <h2 class="section-title"><em>How BrandX Works</em></h2>
+    <p class="section-sub">Three intelligent steps to a complete brand identity</p>
+
+    <div class="how-cards">
+      <div class="how-card"><div class="card-glow"></div>
+        <span class="how-num">01</span>
+        <div class="how-icon">🧬</div>
+        <h3>Build Brand DNA</h3>
+        <p>Describe your business idea. Our AI deeply analyses your vision, industry and mood.</p>
+      </div>
+      <div class="how-card"><div class="card-glow cg2"></div>
+        <span class="how-num">02</span>
+        <div class="how-icon">🎯</div>
+        <h3>Get Identity Elements</h3>
+        <p>Receive a unique brand name, masterclass slogan, color psychology, and typography.</p>
+      </div>
+      <div class="how-card"><div class="card-glow cg3"></div>
+        <span class="how-num">03</span>
+        <div class="how-icon">✨</div>
+        <h3>Generate Your Logo</h3>
+        <p>A real AI-generated professional logo image, crafted to match your brand perfectly.</p>
+      </div>
+    </div>
+
+    <button class="pill-btn" onclick="goto(3)">Let's go!</button>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     SCREEN 3 — INPUT FORM
+═════════════════════════════════════════════ -->
+<section id="s3" class="screen">
+  <div class="screen-inner center-col form-wrap">
+    <p class="eyebrow">Step 1 of 1</p>
+    <h2 class="section-title"><em>Describe Your Business</em></h2>
+    <p class="section-sub">The more detail you give, the better the result</p>
+
+    <form id="brandForm">
+      <div class="field">
+        <label>What is your business idea? <span class="req">*</span></label>
+        <textarea id="idea" rows="4" placeholder="e.g. A premium sustainable cafe focused on specialty coffee and remote workers…" required></textarea>
+      </div>
+      <div class="field">
+        <label>Brand name <span class="opt">(optional — leave blank to auto-generate)</span></label>
+        <input type="text" id="brand" placeholder="e.g. BeanHouse…">
+      </div>
+      <!-- Hidden native selects for form submission -->
+      <input type="hidden" id="category" name="category">
+      <input type="hidden" id="mood" name="mood">
+
+      <div class="field-row">
+        <div class="field">
+          <label>Category <span class="req">*</span></label>
+          <div class="custom-select" id="cselect-category">
+            <div class="cs-trigger" data-placeholder="Select category…">
+              <span class="cs-label">Select category…</span>
+              <svg class="cs-arrow" viewBox="0 0 14 8" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 1l6 6 6-6" stroke="#a855f7" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </div>
+            <div class="cs-dropdown">
+              <div class="cs-option" data-value="fashion">Fashion &amp; Apparel</div>
+              <div class="cs-option" data-value="beauty">Beauty &amp; Personal Care</div>
+              <div class="cs-option" data-value="fitness">Health &amp; Fitness</div>
+              <div class="cs-option" data-value="tech">Technology</div>
+              <div class="cs-option" data-value="food">Food &amp; Beverage</div>
+              <div class="cs-option" data-value="ecommerce">E-commerce</div>
+              <div class="cs-option" data-value="luxury">Luxury &amp; Premium</div>
+              <div class="cs-option" data-value="eco">Eco &amp; Environment</div>
+            </div>
+          </div>
+        </div>
+        <div class="field">
+          <label>Brand mood <span class="req">*</span></label>
+          <div class="custom-select" id="cselect-mood">
+            <div class="cs-trigger" data-placeholder="Select mood…">
+              <span class="cs-label">Select mood…</span>
+              <svg class="cs-arrow" viewBox="0 0 14 8" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 1l6 6 6-6" stroke="#a855f7" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </div>
+            <div class="cs-dropdown">
+              <div class="cs-option" data-value="modern">Modern &amp; Clean</div>
+              <div class="cs-option" data-value="premium">Premium &amp; Exclusive</div>
+              <div class="cs-option" data-value="playful">Playful &amp; Vibrant</div>
+              <div class="cs-option" data-value="minimal">Minimal &amp; Elegant</div>
+              <div class="cs-option" data-value="bold">Bold &amp; Powerful</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p id="errMsg" class="err-msg" style="display:none"></p>
+      <button type="submit" class="pill-btn full-w" id="submitBtn">Synthesize Brand &rarr;</button>
+    </form>
+    <button class="ghost-btn" onclick="goto(2)">&larr; Back</button>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     SCREEN 4 — LOADING
+═════════════════════════════════════════════ -->
+<section id="s4" class="screen loading-screen">
+  <div class="loading-wrap">
+    <div class="glow-orbit-ring"></div>
+  <div class="loading-card">
+    <div class="loading-glow"></div>
+    <p class="eyebrow">Please wait</p>
+    <h2 class="load-title"><em>Generating your<br>Brand DNA</em></h2>
+    <p class="load-sub">Our AI is crafting your complete identity. This may take up to 60 seconds.</p>
+    <ul class="load-steps" id="loadSteps">
+      <li data-delay="0">✦ Analysing your business idea…</li>
+      <li data-delay="1500">✦ Predicting brand psychology…</li>
+      <li data-delay="3000">✦ Writing your masterclass slogan…</li>
+      <li data-delay="4500">✦ Building your colour palette…</li>
+      <li data-delay="6000">✦ Generating your logo image…</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     SCREEN 5 — BRAND DNA DASHBOARD
+═════════════════════════════════════════════ -->
+<section id="s5" class="screen">
+  <div class="screen-inner">
+    <div class="dna-header">
+      <p class="eyebrow">Your Brand DNA</p>
+      <h2 class="dna-name" id="dnaName">Brand Name</h2>
+      <p class="dna-slogan" id="dnaSlogan">"Your masterclass slogan"</p>
+    </div>
+
+    <div class="dna-grid">
+      <!-- LEFT -->
+      <div class="dna-left">
+        <div class="dna-card logo-card">
+          <p class="card-label">Logo</p>
+          <div class="logo-frame" id="logoFrame">
+            <img id="logoImg" src="" alt="Generated Logo" style="display:none">
+            <div id="logoLoader" class="logo-loader">Generating logo…</div>
+          </div>
+          <div class="logo-actions" id="logoActions" style="display:none">
+            <button class="regen-btn" id="regenLogoBtn" onclick="regenLogo()">🔄 Regenerate</button>
+            <button class="dl-btn" onclick="downloadLogo()">⬇ Download</button>
+          </div>
+        </div>
+
+        <div class="dna-card">
+          <p class="card-label">Colour Psychology</p>
+          <div class="color-row">
+            <div class="color-chip-box">
+              <div class="color-chip" id="chipPrimary"></div>
+              <p class="chip-name" id="chipPrimaryName"></p>
+              <p class="chip-hex" id="chipPrimaryHex"></p>
+            </div>
+            <div class="color-chip-box">
+              <div class="color-chip" id="chipAlt"></div>
+              <p class="chip-name" id="chipAltName"></p>
+              <p class="chip-hex" id="chipAltHex"></p>
+            </div>
+          </div>
+          <p class="psycho-text" id="psychoText"></p>
+        </div>
+
+        <div class="dna-card">
+          <p class="card-label">Typography</p>
+          <p class="typo-display" id="typoDisplay"></p>
+        </div>
+      </div>
+
+      <!-- RIGHT -->
+      <div class="dna-right">
+        <div class="dna-card">
+          <p class="card-label">Core Identity</p>
+          <p class="card-text" id="coreIdentity"></p>
+        </div>
+
+        <div class="dna-card">
+          <p class="card-label">Target Audience</p>
+          <p class="card-text" id="targetAudience"></p>
+        </div>
+
+        <div class="dna-card">
+          <p class="card-label">Brand Values</p>
+          <div class="values-tags" id="brandValues"></div>
+        </div>
+
+        <div class="dna-card tagline-card">
+          <p class="card-label">Tagline Variations</p>
+          <p class="tagline-hint">Click to use as your main slogan</p>
+          <div class="tagline-item" id="tl1" onclick="selectTagline('tl1')"><span class="tl-num">01</span><p id="tl1Text"></p></div>
+          <div class="tagline-item" id="tl2" onclick="selectTagline('tl2')"><span class="tl-num">02</span><p id="tl2Text"></p></div>
+          <div class="tagline-item" id="tl3" onclick="selectTagline('tl3')"><span class="tl-num">03</span><p id="tl3Text"></p></div>
+        </div>
+
+        <div class="dna-card">
+          <p class="card-label">Global Slogans</p>
+          <div class="slogan-item">
+            <span class="lang-badge">ENG</span>
+            <p id="sloganEng"></p>
+          </div>
+          <div class="slogan-item">
+            <span class="lang-badge">தமிழ்</span>
+            <p id="sloganTam"></p>
+          </div>
+          <div class="slogan-item">
+            <span class="lang-badge">हिंदी</span>
+            <p id="sloganHin"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dna-footer">
+      <button class="ghost-btn" onclick="restart()">← Start Over</button>
+    </div>
+  </div>
+</section>
+
+<script src="{{ url_for('static', filename='script.js') }}?v=10"></script>
+</body>
+</html>
